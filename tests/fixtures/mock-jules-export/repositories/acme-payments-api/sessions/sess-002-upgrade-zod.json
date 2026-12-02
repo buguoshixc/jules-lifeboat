@@ -1,0 +1,29 @@
+{
+  "id": "sess-002-upgrade-zod",
+  "title": "Upgrade Zod schemas for payment payloads",
+  "prompt": "Upgrade Zod to the latest v3 release and tighten payment payload validation. Keep webhook payloads backward compatible for the current provider version.",
+  "status": "open",
+  "merged": false,
+  "prUrl": "https://github.com/acme/payments-api/pull/201",
+  "createdAt": "2025-11-18T14:05:00Z",
+  "plan": [
+    "Bump zod in package.json and refresh the lockfile.",
+    "Replace deprecated schema methods in src/schemas/payment.ts.",
+    "Run the schema and webhook tests."
+  ],
+  "activities": [
+    {
+      "at": "2025-11-18T14:08:00Z",
+      "type": "edit",
+      "message": "Updated the payment schema and package manifest."
+    },
+    {
+      "at": "2025-11-18T14:18:00Z",
+      "type": "test",
+      "message": "The targeted schema tests passed; the full suite was not completed before export."
+    }
+  ],
+  "patches": [
+    "diff --git a/package.json b/package.json\nindex 3f1e44a..c1d2b90 100644\n--- a/package.json\n+++ b/package.json\n@@ -27,3 +27,3 @@\n   \"dependencies\": {\n-    \"zod\": \"^3.22.4\",\n+    \"zod\": \"^3.24.1\",\n     \"fastify\": \"^4.28.1\"\n   },\ndiff --git a/src/schemas/payment.ts b/src/schemas/payment.ts\nindex 17c4a10..b90c7e2 100644\n--- a/src/schemas/payment.ts\n+++ b/src/schemas/payment.ts\n@@ -1,8 +1,13 @@\n import { z } from \"zod\";\n \n-export const paymentSchema = z.object({\n+const moneySchema = z.object({\n+  amount: z.number().int().nonnegative(),\n+  currency: z.string().length(3).toUpperCase(),\n+});\n+\n+export const paymentSchema = z.object({\n   id: z.string().uuid(),\n-  amount: z.number().int().positive(),\n-  currency: z.string().length(3),\n+  amount: moneySchema.shape.amount,\n+  currency: moneySchema.shape.currency,\n   metadata: z.record(z.string()).default({}),\n });\n"
+  ]
+}

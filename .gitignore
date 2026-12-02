@@ -1,0 +1,11 @@
+# Local planning & prompt drafts (kept locally, excluded from public repo)
+/jules-lifeboat.md
+/jules-lifeboat_prompt.md
+
+# Local environment & runtime artifacts
+.env
+.env.*
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

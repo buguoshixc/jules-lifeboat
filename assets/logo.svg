@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Jules Lifeboat logo">
+  <title>Jules Lifeboat</title>
+  <defs>
+    <clipPath id="buoy-ring-clip">
+      <path d="M64 18 A46 46 0 1 0 64 110 A46 46 0 1 0 64 18 Z M64 40 A24 24 0 1 1 64 88 A24 24 0 1 1 64 40 Z" clip-rule="evenodd" />
+    </clipPath>
+  </defs>
+
+  <!-- Subtle outer rescue rope arcs in four quadrants (fits within ~12% safe padding) -->
+  <g fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round">
+    <path d="M84 18 A50 50 0 0 1 110 44" />
+    <path d="M110 84 A50 50 0 0 1 84 110" />
+    <path d="M44 110 A50 50 0 0 1 18 84" />
+    <path d="M18 44 A50 50 0 0 1 44 18" />
+  </g>
+  <g fill="none" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round">
+    <path d="M84 18 A50 50 0 0 1 110 44" />
+    <path d="M110 84 A50 50 0 0 1 84 110" />
+    <path d="M44 110 A50 50 0 0 1 18 84" />
+    <path d="M18 44 A50 50 0 0 1 44 18" />
+  </g>
+
+  <!-- Dual-contrast outer halo for crisp legibility on both light and dark surfaces -->
+  <circle cx="64" cy="64" r="47.5" fill="none" stroke="#F8FAFC" stroke-width="2" />
+
+  <!-- Lifebuoy white base ring -->
+  <path d="M64 18 A46 46 0 1 0 64 110 A46 46 0 1 0 64 18 Z M64 40 A24 24 0 1 1 64 88 A24 24 0 1 1 64 40 Z" fill="#F8FAFC" fill-rule="evenodd" />
+
+  <!-- Four vibrant coral-orange rescue stripes clipped cleanly to the ring -->
+  <g clip-path="url(#buoy-ring-clip)">
+    <polygon points="52,14 76,14 72,44 56,44" fill="#F97316" />
+    <polygon points="56,84 72,84 76,114 52,114" fill="#F97316" />
+    <polygon points="14,52 44,56 44,72 14,76" fill="#F97316" />
+    <polygon points="84,56 114,52 114,76 84,72" fill="#F97316" />
+
+    <!-- Subtle inner stripe edge definition -->
+    <g stroke="#0F172A" stroke-width="2.2">
+      <line x1="52" y1="14" x2="56" y2="44" />
+      <line x1="76" y1="14" x2="72" y2="44" />
+      <line x1="56" y1="84" x2="52" y2="114" />
+      <line x1="72" y1="84" x2="76" y2="114" />
+      <line x1="14" y1="52" x2="44" y2="56" />
+      <line x1="14" y1="76" x2="44" y2="72" />
+      <line x1="84" y1="56" x2="114" y2="52" />
+      <line x1="84" y1="72" x2="114" y2="76" />
+    </g>
+  </g>
+
+  <!-- Crisp dark-navy ring borders -->
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#0F172A" stroke-width="3.5" />
+  <circle cx="64" cy="64" r="24" fill="#0F172A" stroke="#0F172A" stroke-width="3" />
+
+  <!-- Center CLI / local migration emblem: cyan chevron + underscore + wave -->
+  <polyline points="51,55 61,62 51,69" fill="none" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="65" y1="69" x2="77" y2="69" stroke="#F8FAFC" stroke-width="3.6" stroke-linecap="round" />
+  <path d="M49 77 Q56.5 73 64 77 T79 77" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" />
+</svg>

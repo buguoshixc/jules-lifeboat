@@ -1,0 +1,13 @@
+{
+  "id": "sess-003-flaky-ledger-test",
+  "title": "Stabilize flaky ledger balance test",
+  "prompt": "Investigate the intermittent ledger balance test failure. The test observes a stale balance when transactions run in parallel. Fix the test isolation without weakening production invariants.",
+  "status": "open",
+  "merged": false,
+  "createdAt": "2025-11-22T07:30:00Z",
+  "plan": [
+    "Reproduce the ledger test failure under repeated parallel execution.",
+    "Find shared fixture state leaking between test cases.",
+    "Reset the ledger fixture per test and assert the append-only invariant."
+  ]
+}

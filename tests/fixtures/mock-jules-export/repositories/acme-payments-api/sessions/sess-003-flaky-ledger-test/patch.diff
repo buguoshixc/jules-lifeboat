@@ -1,0 +1,27 @@
+diff --git a/src/ledger/balance.ts b/src/ledger/balance.ts
+index 2c9faa1..3f0b8d4 100644
+--- a/src/ledger/balance.ts
++++ b/src/ledger/balance.ts
+@@ -41,2 +41,6 @@ export async function applyBalanceCorrection(input: CorrectionInput) {
+-  await db.update(ledgerEntries).set({ amount: input.amount });
++  await db.insert(ledgerEntries).values({
++    amount: input.amount,
++    kind: "compensating_correction",
++    referenceId: input.referenceId,
++  });
+ }
+diff --git a/tests/ledger/balance.test.ts b/tests/ledger/balance.test.ts
+index 8d1b310..d0c9e88 100644
+--- a/tests/ledger/balance.test.ts
++++ b/tests/ledger/balance.test.ts
+@@ -12,6 +12,10 @@ import { resetLedgerFixture, seedLedgerEntry } from "../helpers/ledger";
+ describe("ledger balance", () => {
++  beforeEach(async () => {
++    await resetLedgerFixture();
++  });
++
+   it("reports the seeded balance", async () => {
+     await seedLedgerEntry({ amount: 1_250 });
+     await expect(getBalance()).resolves.toBe(1_250);
+   });
+ });

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "jules-lifeboat",
+  "displayName": "Jules Lifeboat",
+  "version": "1.0.0",
+  "description": "Migrate local Google Jules CLI exports into native AGENTS.md, rules, and setup skills, plus run local async code patrols with draft PRs.",
+  "author": {
+    "name": "buguoshixc",
+    "url": "https://github.com/buguoshixc"
+  },
+  "homepage": "https://github.com/buguoshixc/jules-lifeboat#readme",
+  "repository": "https://github.com/buguoshixc/jules-lifeboat",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Migrate my ~/jules-export directory into this repository and generate a migration checklist",
+    "Set up a weekly local code-health patrol with /schedule that opens draft PRs safely",
+    "Create a headless agy -p workflow for dependency security updates and failing test auto-fixes"
+  ]
+}

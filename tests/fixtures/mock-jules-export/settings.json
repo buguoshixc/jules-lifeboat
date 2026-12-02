@@ -1,0 +1,14 @@
+{
+  "theme": "dark",
+  "defaultBranch": "main",
+  "autoDraftPr": true,
+  "notifications": {
+    "email": true,
+    "pullRequests": true,
+    "taskFailures": true
+  },
+  "editor": {
+    "fontSize": 14,
+    "wordWrap": true
+  }
+}

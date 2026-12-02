@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "task-weekly-dependency-audit",
+      "name": "Weekly dependency security audit",
+      "repo": "acme-payments-api",
+      "schedule": "0 9 * * 1",
+      "branch": "patrol/dependency-audit",
+      "draftPr": true,
+      "enabled": true,
+      "prompt": "Audit package.json and pnpm-lock.yaml for high-severity dependency advisories. Upgrade only safe transitive dependencies, run the Vitest suite, and summarize any breaking changes."
+    },
+    {
+      "id": "task-nightly-failing-tests",
+      "name": "Nightly failing test check",
+      "repo": "acme-payments-api",
+      "schedule": "0 2 * * *",
+      "branch": "patrol/failing-tests",
+      "draftPr": true,
+      "enabled": true,
+      "prompt": "Run the payments API test suite. If a test is flaky or failing, isolate the smallest reproducible case, propose a fix, and include the reproduction command in the Draft PR."
+    },
+    {
+      "id": "task-portal-accessibility",
+      "name": "Portal accessibility sweep",
+      "repo": "acme-web-portal",
+      "schedule": "30 10 * * 3",
+      "branch": "patrol/a11y-sweep",
+      "draftPr": true,
+      "enabled": true,
+      "prompt": "Run the web portal accessibility checks and fix keyboard navigation regressions. Do not modify the payments API."
+    }
+  ]
+}

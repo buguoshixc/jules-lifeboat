@@ -1,0 +1,6 @@
+{
+  "GITHUB_TOKEN": "ghp_mockSecretToken1234567890abcdef",
+  "STRIPE_SECRET_KEY": "sk_test_mock_999999abcdef",
+  "DATABASE_URL": "postgres://admin:superSecretPass42@db.internal:5432/payments",
+  "NODE_ENV": "test"
+}

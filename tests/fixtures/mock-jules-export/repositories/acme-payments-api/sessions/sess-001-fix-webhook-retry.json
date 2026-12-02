@@ -1,0 +1,33 @@
+{
+  "id": "sess-001-fix-webhook-retry",
+  "title": "Fix webhook retry idempotency",
+  "prompt": "Make webhook retry handling idempotent. A duplicate provider event must not double-post to the ledger, and the retry test should cover duplicate delivery.",
+  "status": "merged",
+  "merged": true,
+  "prUrl": "https://github.com/acme/payments-api/pull/184",
+  "createdAt": "2025-11-03T09:12:00Z",
+  "plan": [
+    "Inspect the webhook retry path and the processed_webhook_events table.",
+    "Record the provider event id before side effects and return early on duplicates.",
+    "Add a regression test for duplicate deliveries.",
+    "Run the webhook and ledger test files."
+  ],
+  "activities": [
+    {
+      "at": "2025-11-03T09:14:00Z",
+      "type": "read",
+      "message": "Inspected src/webhooks/retry.ts and src/payments/processor.ts."
+    },
+    {
+      "at": "2025-11-03T09:26:00Z",
+      "type": "test",
+      "message": "pnpm vitest run tests/webhooks/retry.test.ts passed."
+    },
+    {
+      "at": "2025-11-03T09:41:00Z",
+      "type": "merged",
+      "message": "Draft PR approved and merged."
+    }
+  ],
+  "diff": "diff --git a/src/webhooks/retry.ts b/src/webhooks/retry.ts\nindex 4b825dc..5f1c2aa 100644\n--- a/src/webhooks/retry.ts\n+++ b/src/webhooks/retry.ts\n@@ -18,3 +18,7 @@ export async function processWithRetry(event: WebhookEvent) {\n-  await processPaymentEvent(event);\n+  const firstDelivery = await recordWebhookEvent(event.id);\n+  if (!firstDelivery) {\n+    return { duplicate: true };\n+  }\n+  await processPaymentEvent(event);\n   return { duplicate: false };\n }\ndiff --git a/tests/webhooks/retry.test.ts b/tests/webhooks/retry.test.ts\nindex 9a12f00..b71e003 100644\n--- a/tests/webhooks/retry.test.ts\n+++ b/tests/webhooks/retry.test.ts\n@@ -30,4 +30,10 @@ describe(\"webhook retry\", () => {\n   it(\"retries transient provider failures\", async () => {\n     await expect(deliverWithRetry(event)).resolves.toMatchObject({ duplicate: false });\n   });\n+\n+  it(\"does not post a duplicate event to the ledger twice\", async () => {\n+    await deliverWithRetry(event);\n+    await expect(deliverWithRetry(event)).resolves.toEqual({ duplicate: true });\n+    expect(ledgerPostSpy).toHaveBeenCalledTimes(1);\n+  });\n });\n"
+}
